@@ -514,6 +514,7 @@ char *create_fstring(int form, int prec, double loc, int type)
     int exponent;
     double mantissa;
     int yprec;
+    int rounding ;
     
     if (two_digits_years_allowed()) {
         yprec = 2;
@@ -728,17 +729,20 @@ char *create_fstring(int form, int prec, double loc, int type)
 	break;
     case FORMAT_DDMMYY:
 	strcpy(format, "%02d-%02d-%0*d");
-	jul_to_cal_and_time(loc, ROUND_DAY, &y, &m, &d, &h, &mm, &sec);
+	rounding = (prec <= DAY_ROUNDING_THRESHOLD) ? ROUND_SECOND : ROUND_DAY ;
+	jul_to_cal_and_time(loc, rounding, &y, &m, &d, &h, &mm, &sec);
 	sprintf(s, format, d, m, yprec, y);
 	break;
     case FORMAT_MMDDYY:
 	strcpy(format, "%02d-%02d-%0*d");
-	jul_to_cal_and_time(loc, ROUND_DAY, &y, &m, &d, &h, &mm, &sec);
+	rounding = (prec <= DAY_ROUNDING_THRESHOLD) ? ROUND_SECOND : ROUND_DAY ;
+	jul_to_cal_and_time(loc, rounding, &y, &m, &d, &h, &mm, &sec);
 	sprintf(s, format, m, d, yprec, y);
 	break;
     case FORMAT_YYMMDD:
 	strcpy(format, "%0*d-%02d-%02d");
-	jul_to_cal_and_time(loc, ROUND_DAY, &y, &m, &d, &h, &mm, &sec);
+	rounding = (prec <= DAY_ROUNDING_THRESHOLD) ? ROUND_SECOND : ROUND_DAY ;
+	jul_to_cal_and_time(loc, rounding, &y, &m, &d, &h, &mm, &sec);
 	sprintf(s, format, yprec, y, m, d);
 	break;
     case FORMAT_MMYY:
@@ -748,12 +752,14 @@ char *create_fstring(int form, int prec, double loc, int type)
 	break;
     case FORMAT_MMDD:
 	strcpy(format, "%02d-%02d");
-	jul_to_cal_and_time(loc, ROUND_DAY, &y, &m, &d, &h, &mm, &sec);
+	rounding = (prec <= DAY_ROUNDING_THRESHOLD) ? ROUND_SECOND : ROUND_DAY ;
+	jul_to_cal_and_time(loc, rounding, &y, &m, &d, &h, &mm, &sec);
 	sprintf(s, format, m, d);
 	break;
     case FORMAT_MONTHDAY:
 	strcpy(format, "%s-%02d");
-	jul_to_cal_and_time(loc, ROUND_DAY, &y, &m, &d, &h, &mm, &sec);
+	rounding = (prec <= DAY_ROUNDING_THRESHOLD) ? ROUND_SECOND : ROUND_DAY ;
+	jul_to_cal_and_time(loc, rounding, &y, &m, &d, &h, &mm, &sec);
 	if (m - 1 < 0 || m - 1 > 11) {
 	    sprintf(s, format, "???");
 	} else {
@@ -762,7 +768,8 @@ char *create_fstring(int form, int prec, double loc, int type)
 	break;
     case FORMAT_DAYMONTH:
 	strcpy(format, "%02d-%s");
-	jul_to_cal_and_time(loc, ROUND_DAY, &y, &m, &d, &h, &mm, &sec);
+	rounding = (prec <= DAY_ROUNDING_THRESHOLD) ? ROUND_SECOND : ROUND_DAY ;
+	jul_to_cal_and_time(loc, rounding, &y, &m, &d, &h, &mm, &sec);
 	if (m - 1 < 0 || m - 1 > 11) {
 	    sprintf(s, format, "???");
 	} else {

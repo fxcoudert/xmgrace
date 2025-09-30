@@ -720,6 +720,13 @@ typedef enum   { FMT_iso,
 #define ROUND_DAY    4
 #define ROUND_MONTH  5
 
+/* standalone calendar dates display : if the precision is greater than   */
+/* this threshold, the date is rounded to the nearest day when displayed  */
+/* (historic behaviour). If the precision is equal or lower, days are     */
+/* displayed unchanged. */
+#define  DAY_ROUNDING_THRESHOLD 0
+
+
 /* tokens for the calendar dates parser */
 typedef struct { int value;
                  int digits;
